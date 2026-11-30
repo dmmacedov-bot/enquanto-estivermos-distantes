@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Enquanto ainda estivermos distantes</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://open.spotify.com/intl-pt/track/3QI5bIozef0HZ1kJnA2RdT?si=55e0125020994e0f">
+</head>
+
+<body>
+
+<section id="telaEntrada">
+
+    <span class="subtitulo">
+        Uma correspondência particular
+    </span>
+
+    <button id="abrirCorrespondencia"
+            class="itemCarta"
+            aria-label="Abrir correspondência">
+
+        <div class="envelope envelopeGrande">
+
+            <div class="miniCarta">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="aba"></div>
+
+            <div class="selo">♡</div>
+
+        </div>
+
+    </button>
+
+    <h1>Tenho algo para você.</h1>
+
+    <p>
+        Para os dias em que a distância
+        for maior do que gostaríamos.
+    </p>
+
+    <button id="botaoEntrada">
+        Abrir correspondência ♡
+    </button>
+
+</section>
+
+
+    <!-- CABEÇALHO -->
+
+    <header>
+
+        <span class="subtitulo">
+            Uma coleção de cartas e canções
+        </span>
+
+        <h1>
+            Enquanto ainda<br>
+            estivermos distantes.
+        </h1>
+
+        <div class="ornamento">──── ♡ ────</div>
+
+        <p>
+            Algumas palavras, uma canção
+            e um pedacinho de mim em cada envelope.
+        </p>
+
+    </header>
+
+
+    <!-- TRILHA SONORA -->
+
+    <section class="trilhaSonora">
+
+        <span class="tituloTrilha">
+            A trilha sonora de nós dois
+        </span>
+
+        <div class="album">
+
+            <div class="disco">
+                <div class="centroDisco">
+                    <span>♡</span>
+                </div>
+            </div>
+
+            <div class="dadosMusica">
+
+                <h2>Como Tudo Deve Ser</h2>
+
+                <p>Charlie Brown Jr.</p>
+
+                <a
+                    class="botaoSpotify"
+                    href="https://open.spotify.com/search/Como%20Tudo%20Deve%20Ser%20Charlie%20Brown%20Jr"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    ▶ Ouvir no Spotify
+                </a>
+
+            </div>
+
+        </div>
+
+        <p class="mensagemTrilha">
+            Antes de abrir as cartas, permita que
+            esta canção lhe faça companhia.
+        </p>
+
+    </section>
+
+
+    <!-- ENVELOPES -->
+
+    <main>
+
+        <div class="introducaoCartas">
+
+            <h2>Para cada momento...</h2>
+
+            <p>Escolha uma carta quando precisar dela.</p>
+
+        </div>
+
+        <section id="envelopes"></section>
+
+        <p id="progresso"></p>
+
+    </main>
+
+
+    <!-- JANELA DAS CARTAS -->
+
+    <dialog id="janelaCarta" aria-labelledby="tituloCarta">
+
+        <article class="papel">
+
+            <button id="fecharCarta" aria-label="Fechar carta">
+                ×
+            </button>
+
+            <span id="numeroCarta"></span>
+
+            <h2 id="tituloCarta"></h2>
+
+            <div class="separador">
+                ──── ♡ ────
+            </div>
+
+            <p id="textoCarta"></p>
+
+            <p class="assinatura">
+                Com amor.
+            </p>
+
+            <button id="guardarCarta">
+                Guardar carta
+            </button>
+
+        </article>
+
+    </dialog>
+
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+        <div class="ornamento">──── ♡ ────</div>
+
+        <p>Com amor, para você.</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="cartas.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,911 @@
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --vinho: #773344;
+    --vinho-claro: #934653;
+    --marrom: #92745f;
+    --papel: #fff9ed;
+    --borda: #cdb79b;
+}
+
+body {
+    background: radial-gradient(
+        ellipse at center,
+        #f8efdf,
+        #e5d3b7
+    );
+
+    color: var(--vinho);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    min-height: 100vh;
+    padding: 40px 20px;
+
+    animation: entrada 1.2s ease;
+}
+
+@keyframes entrada {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--vinho);
+    outline-offset: 5px;
+}
+
+
+/* CABEÇALHO */
+
+header {
+    text-align: center;
+    margin: 30px auto 45px;
+}
+
+.subtitulo {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: var(--marrom);
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 76px);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.1;
+    margin: 25px 0;
+}
+
+.ornamento {
+    color: #a66b73;
+    margin: 20px 0;
+}
+
+header p {
+    font-size: 20px;
+    color: #82685a;
+    max-width: 480px;
+    margin: auto;
+}
+
+
+/* TRILHA SONORA */
+
+.trilhaSonora {
+    max-width: 550px;
+    margin: 0 auto 65px;
+    padding: 25px;
+
+    border-top: 1px solid var(--borda);
+    border-bottom: 1px solid var(--borda);
+}
+
+.tituloTrilha {
+    display: block;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 11px;
+    color: var(--marrom);
+    margin-bottom: 25px;
+}
+
+.album {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+
+/* DISCO DE VINIL */
+
+.disco {
+    position: relative;
+    width: 125px;
+    height: 125px;
+    flex-shrink: 0;
+    border-radius: 50%;
+
+    background: repeating-radial-gradient(
+        circle,
+        #242124 0px,
+        #242124 3px,
+        #494145 4px,
+        #242124 5px
+    );
+
+    box-shadow: 0 5px 15px #0003;
+
+    animation: girar 12s linear infinite;
+}
+
+.disco::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+
+    background: conic-gradient(
+        transparent 0deg,
+        #ffffff15 45deg,
+        transparent 90deg,
+        transparent 180deg,
+        #ffffff15 225deg,
+        transparent 270deg
+    );
+}
+
+.centroDisco {
+    position: absolute;
+    inset: 34%;
+    border-radius: 50%;
+
+    background: var(--vinho-claro);
+    border: 2px solid #b56776;
+
+    display: grid;
+    place-items: center;
+
+    color: #f1e6d3;
+    font-size: 24px;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* INFORMAÇÕES DA MÚSICA */
+
+.dadosMusica h2 {
+    font-size: 28px;
+    font-style: italic;
+    font-weight: 400;
+}
+
+.dadosMusica p {
+    color: var(--marrom);
+    font-size: 18px;
+    margin: 5px 0 15px;
+}
+
+.botaoSpotify {
+    display: inline-block;
+    padding: 10px 20px;
+
+    background: var(--vinho);
+    color: var(--papel);
+
+    border: 1px solid var(--vinho);
+    border-radius: 4px;
+
+    text-decoration: none;
+    font-size: 17px;
+
+    transition: 0.3s;
+}
+
+.botaoSpotify:hover {
+    background: transparent;
+    color: var(--vinho);
+}
+
+.mensagemTrilha {
+    text-align: center;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--marrom);
+    margin-top: 25px;
+}
+
+
+/* INTRODUÇÃO DAS CARTAS */
+
+.introducaoCartas {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.introducaoCartas h2 {
+    font-size: 34px;
+    font-style: italic;
+    font-weight: 400;
+}
+
+.introducaoCartas p {
+    color: var(--marrom);
+    font-size: 18px;
+    margin-top: 8px;
+}
+
+
+/* ORGANIZAÇÃO DOS ENVELOPES */
+
+#envelopes {
+    display: grid;
+
+    grid-template-columns: repeat(
+        3, minmax(0, 1fr)
+    );
+
+    gap: 45px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.itemCarta {
+    text-align: center;
+    cursor: pointer;
+
+    border: none;
+    background: transparent;
+
+    font-family: inherit;
+    color: inherit;
+    width: 100%;
+}
+
+.envelope {
+    position: relative;
+
+    width: 100%;
+    max-width: 220px;
+    height: 145px;
+
+    margin: 15px auto 20px;
+
+    background: #ddc3a0;
+    border-radius: 4px;
+
+    box-shadow: 0 8px 18px #63432d25;
+
+    perspective: 800px;
+    transition: transform 0.4s;
+}
+
+.itemCarta:hover .envelope {
+    transform: translateY(-8px);
+}
+
+
+/* PARTE INFERIOR DO ENVELOPE */
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: #ead4b5;
+
+    clip-path: polygon(
+        0 100%, 50% 38%, 100% 100%
+    );
+
+    z-index: 2;
+}
+
+
+/* ABA SUPERIOR */
+
+.aba {
+    position: absolute;
+    inset: 0;
+
+    background: #f4e3c9;
+
+    clip-path: polygon(
+        0 0, 100% 0, 50% 65%
+    );
+
+    transform-origin: top;
+    transition: transform 0.65s;
+
+    z-index: 3;
+}
+
+
+/* PAPEL DENTRO DO ENVELOPE */
+
+.miniCarta {
+    position: absolute;
+
+    top: 10px;
+    left: 7%;
+
+    width: 86%;
+    height: 120px;
+
+    background: #fffaf0;
+    border-radius: 3px;
+
+    padding: 20px;
+
+    transition: transform 0.65s;
+
+    z-index: 1;
+}
+
+.miniCarta span {
+    display: block;
+    height: 1px;
+    background: #d8c6af;
+    margin-bottom: 12px;
+}
+
+
+/* SELO DE CERA */
+
+.selo {
+    position: absolute;
+
+    top: 68px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 40px;
+    height: 40px;
+
+    border-radius: 46% 54% 49% 51%;
+
+    background: radial-gradient(
+        circle at 35% 30%,
+        #b56776,
+        #773344
+    );
+
+    border: 3px solid var(--vinho-claro);
+    box-shadow: 0 3px 6px #0003;
+
+    color: #edc8bd;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 24px;
+
+    z-index: 4;
+
+    transition: opacity 0.3s;
+}
+
+
+/* TÍTULOS DOS ENVELOPES */
+
+.itemCarta h3 {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.estadoCarta {
+    display: block;
+    font-size: 14px;
+    color: var(--marrom);
+    margin-top: 5px;
+}
+
+
+/* ANIMAÇÃO DE ABERTURA */
+
+.envelope.aberto .aba {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope.aberto .selo {
+    opacity: 0;
+}
+
+.envelope.aberto .miniCarta {
+    transform: translateY(-45px);
+}
+
+.itemCarta.lida .selo {
+    opacity: 0.45;
+}
+
+#progresso {
+    text-align: center;
+    margin-top: 45px;
+    color: var(--marrom);
+    font-size: 17px;
+}
+
+
+/* JANELA DA CARTA */
+
+#janelaCarta {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+
+    border: none;
+    background: transparent;
+
+    width: 90%;
+    max-width: 650px;
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    border-radius: 5px;
+}
+
+#janelaCarta::backdrop {
+    background: #30201fc0;
+    backdrop-filter: blur(5px);
+}
+
+#janelaCarta[open] {
+    animation: aparecer 0.5s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* PAPEL DA CARTA */
+
+.papel {
+    position: relative;
+
+    background: var(--papel);
+    padding: 45px;
+
+    color: var(--vinho);
+
+    border: 1px solid #d8c6af;
+}
+
+#fecharCarta {
+    position: absolute;
+
+    right: 18px;
+    top: 10px;
+
+    font-size: 30px;
+    color: var(--vinho);
+
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+}
+
+#numeroCarta {
+    color: var(--marrom);
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+#tituloCarta {
+    font-size: 36px;
+    font-weight: 400;
+    font-style: italic;
+    margin-top: 15px;
+}
+
+.separador {
+    text-align: center;
+    margin: 25px 0;
+    color: #b68b85;
+}
+
+#textoCarta {
+    font-size: 21px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    color: #735448;
+}
+
+.assinatura {
+    font-family: 'Dancing Script', cursive;
+    text-align: right;
+    font-size: 30px;
+    margin-top: 35px;
+}
+
+
+/* BOTÃO GUARDAR CARTA */
+
+#guardarCarta {
+    display: block;
+
+    margin: 30px auto 0;
+    padding: 12px 30px;
+
+    border: 1px solid var(--vinho);
+    background: transparent;
+
+    color: var(--vinho);
+    font-family: inherit;
+    font-size: 18px;
+
+    border-radius: 3px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+#guardarCarta:hover {
+    background: var(--vinho);
+    color: var(--papel);
+}
+
+
+/* RODAPÉ */
+
+footer {
+    text-align: center;
+    margin-top: 80px;
+
+    font-family: 'Dancing Script', cursive;
+    font-size: 25px;
+
+    color: var(--marrom);
+}
+
+
+/* ADAPTAÇÃO PARA TABLETS */
+
+@media (max-width: 750px) {
+
+    #envelopes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px 20px;
+    }
+
+}
+
+
+/* ADAPTAÇÃO PARA CELULARES */
+
+@media (max-width: 500px) {
+
+    body {
+        padding: 25px 15px;
+    }
+
+    .subtitulo {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .trilhaSonora {
+        padding: 20px 10px;
+    }
+
+    .album {
+        gap: 15px;
+    }
+
+    .disco {
+        width: 90px;
+        height: 90px;
+    }
+
+    .centroDisco {
+        font-size: 17px;
+    }
+
+    .dadosMusica h2 {
+        font-size: 23px;
+    }
+
+    .botaoSpotify {
+        font-size: 15px;
+        padding: 9px 12px;
+    }
+
+    #envelopes {
+        gap: 25px 12px;
+    }
+
+    .envelope {
+        height: 105px;
+    }
+
+    .miniCarta {
+        height: 85px;
+        padding: 12px;
+    }
+
+    .selo {
+        top: 48px;
+        width: 30px;
+        height: 30px;
+        font-size: 18px;
+    }
+
+    .itemCarta h3 {
+        font-size: 18px;
+    }
+
+    .papel {
+        padding: 30px 22px;
+    }
+
+    #tituloCarta {
+        font-size: 28px;
+    }
+
+    #textoCarta {
+        font-size: 19px;
+    }
+
+}
+
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+/* TELA DE ENTRADA */
+
+body.aguardandoEntrada {
+    overflow: hidden;
+}
+
+#telaEntrada {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    background: radial-gradient(
+        ellipse at center,
+        #f8efdf,
+        #dfc7a5
+    );
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+    text-align: center;
+
+    overflow-y: auto;
+
+    transition:
+        opacity 0.9s ease,
+        visibility 0.9s ease;
+}
+
+#telaEntrada.saindo {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#telaEntrada .subtitulo {
+    margin-bottom: 45px;
+}
+
+#abrirCorrespondencia {
+    width: min(320px, 90%);
+}
+
+#telaEntrada .envelopeGrande {
+    width: 100%;
+    max-width: 320px;
+    height: 200px;
+
+    transform: rotate(-4deg);
+
+    box-shadow: 0 15px 35px #63432d30;
+}
+
+.envelopeGrande .miniCarta {
+    height: 85%;
+}
+
+.envelopeGrande .selo {
+    top: 48%;
+    width: 50px;
+    height: 50px;
+    font-size: 30px;
+}
+
+#telaEntrada h1 {
+    font-size: clamp(32px, 6vw, 55px);
+    margin: 25px 0 15px;
+}
+
+#telaEntrada p {
+    font-size: 20px;
+    color: #82685a;
+    max-width: 350px;
+    line-height: 1.5;
+}
+
+#botaoEntrada {
+    margin-top: 35px;
+    padding: 14px 30px;
+
+    background: #773344;
+    color: #fff9ed;
+
+    border: 1px solid #773344;
+    border-radius: 4px;
+
+    font-family: inherit;
+    font-size: 19px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#botaoEntrada:hover {
+    background: transparent;
+    color: #773344;
+}
+
+@media (max-width: 500px) {
+
+    #telaEntrada .envelopeGrande {
+        height: 170px;
+    }
+
+    #telaEntrada p {
+        font-size: 18px;
+    }
+
+    #telaEntrada .subtitulo {
+        margin-bottom: 25px;
+    }
+
+}
+
+/* CARTA SECRETA */
+
+.cartaSecreta {
+
+    grid-column: 1 / -1;
+
+    width: 100%;
+    max-width: 350px;
+
+    justify-self: center;
+
+    margin-top: 35px;
+    padding: 25px 15px;
+
+    border-top: 1px solid #cdb79b;
+
+    animation: revelarSecreta 1.5s ease;
+
+}
+
+.cartaSecreta .envelope {
+
+    background: #773344;
+
+    max-width: 260px;
+    height: 170px;
+
+    box-shadow: 0 8px 25px #77334440;
+
+}
+
+.cartaSecreta .envelope::before {
+
+    background: #934653;
+
+}
+
+.cartaSecreta .aba {
+
+    background: #a75a69;
+
+}
+
+.cartaSecreta .selo {
+
+    top: 48%;
+
+    background: radial-gradient(
+        circle at 35% 30%,
+        #e9d29b,
+        #ae8544
+    );
+
+    border-color: #c6a56c;
+    color: #fff3d2;
+
+}
+
+.cartaSecreta h3 {
+
+    font-size: 27px;
+    font-style: italic;
+    font-weight: 400;
+
+}
+
+.cartaSecreta .estadoCarta {
+
+    color: #a17d48;
+    font-style: italic;
+
+}
+
+@keyframes revelarSecreta {
+
+    from {
+
+        opacity: 0;
+        transform: translateY(30px);
+
+    }
+
+    to {
+
+        opacity: 1;
+        transform: translateY(0);
+
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .cartaSecreta .envelope {
+
+        height: 150px;
+        max-width: 220px;
+
+    }
+
+    .cartaSecreta h3 {
+
+        font-size: 24px;
+
+    }
+
+}
+
+
+
